@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NovaTech AI Customer Assistant">
+  <title>NovaTech AI Customer Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand"><div class="logo">N</div><div><h1>NovaTech</h1><p>AI Customer Assistant</p></div></div>
+      <button id="languageBtn" class="language-btn" type="button">EN</button>
+    </header>
+    <main class="chat-container">
+      <div class="welcome"><div class="bot-avatar">N</div><h2 id="welcomeTitle">Bonjour ! 👋</h2><p id="welcomeText">Bienvenue ! Comment puis-je vous aider aujourd'hui ?</p></div>
+      <div id="messages" class="messages"><div class="message bot-message" id="firstMessage">Bonjour ! Je suis l'assistant virtuel de NovaTech. Posez-moi votre question.</div></div>
+      <div class="suggestions">
+        <button class="suggestion" data-question="services">Nos services</button>
+        <button class="suggestion" data-question="contact">Contact</button>
+        <button class="suggestion" data-question="hours">Horaires</button>
+      </div>
+      <form id="chatForm" class="chat-form">
+        <input type="text" id="userInput" placeholder="Écrivez votre message..." autocomplete="off" required>
+        <button type="submit" id="sendBtn" aria-label="Envoyer">➤</button>
+      </form>
+    </main>
+    <footer>Powered by <strong>NovaTech</strong></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
