@@ -1,0 +1,9 @@
+{
+  "name": "novatech-ai-customer-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bilingual customer assistant prototype by NovaTech",
+  "main": "backend/server.js",
+  "scripts": { "start": "node backend/server.js" },
+  "dependencies": { "express": "^4.21.2" }
+}

@@ -1,2 +1,0 @@
-unzip -o novatech-ai-customer-assistant.zip -d /tmp/novatech
-cp -r /tmp/novatech/novatech-ai-customer-assistant/. .
