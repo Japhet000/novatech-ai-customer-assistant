@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="NovaTech transforme vos idées en solutions numériques. Parlons de votre prochain projet.">
+  <title>NovaTech — Turning Ideas Into Digital Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="page-shell">
+    <nav class="topbar" aria-label="Navigation principale">
+      <a class="brand" href="#" aria-label="NovaTech accueil">
+        <span class="brand-mark" aria-hidden="true"><span>N</span></span>
+        <span class="brand-copy"><strong>NovaTech</strong><small>TURNING IDEAS INTO DIGITAL SOLUTIONS</small></span>
+      </a>
+      <button id="languageBtn" class="language-btn" type="button" aria-label="Switch language">EN <span>↗</span></button>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span><span id="eyebrowText">VOTRE PARTENAIRE NUMÉRIQUE</span></div>
+        <h1 id="heroTitle">Faites grandir vos idées.<br><span>Le digital fait le reste.</span></h1>
+        <p id="heroText">Des solutions numériques intelligentes pour aider votre entreprise à attirer, servir et fidéliser ses clients.</p>
+        <div class="hero-actions">
+          <a class="primary-cta" id="heroWhatsapp" href="https://wa.me/16838681080" target="_blank" rel="noopener noreferrer">
+            <span class="whatsapp-icon" aria-hidden="true">◉</span><span id="heroCtaText">Parlons de votre projet</span><span class="arrow">↗</span>
+          </a>
+          <span class="micro-copy" id="heroMicro">Une réponse humaine, simplement.</span>
+        </div>
+        <div class="trust-line"><span class="trust-stars">✦ ✦ ✦</span><span id="trustText">Des idées claires. Des solutions utiles. De vrais résultats.</span></div>
+      </div>
+
+      <div class="visual-card" aria-label="Illustration NovaTech">
+        <div class="visual-top"><span class="visual-label">NOVATECH / DIGITAL</span><span class="visual-live"><i></i> ONLINE</span></div>
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="core"><span>N</span><small>IDEAS<br>IN MOTION</small></div>
+        <span class="node node-one"></span><span class="node node-two"></span><span class="node node-three"></span>
+        <div class="visual-bottom"><span>INNOVATION</span><span>✦</span><span>CONNECTION</span></div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Services">
+      <article class="benefit"><span class="benefit-icon">⌘</span><div><h3 id="benefitOneTitle">Solutions digitales</h3><p id="benefitOneText">Des outils pensés pour votre activité.</p></div></article>
+      <article class="benefit"><span class="benefit-icon">✧</span><div><h3 id="benefitTwoTitle">Expérience client</h3><p id="benefitTwoText">Des échanges simples et efficaces.</p></div></article>
+      <article class="benefit"><span class="benefit-icon">↗</span><div><h3 id="benefitThreeTitle">Prêt à évoluer</h3><p id="benefitThreeText">Des solutions qui grandissent avec vous.</p></div></article>
+    </section>
+
+    <section class="assistant-section">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="status-dot"></span><span id="assistantEyebrow">DISCUTONS ENSEMBLE</span></div>
+        <h2 id="assistantTitle">Comment pouvons-nous <span>vous aider ?</span></h2></div>
+        <p id="assistantSubtitle">Posez votre question. Notre assistant vous oriente.</p>
+      </div>
+
+      <div class="chat-card">
+        <div class="chat-header">
+          <div class="assistant-avatar"><span>N</span><i></i></div>
+          <div class="assistant-identity"><strong id="assistantName">Assistant NovaTech</strong><small><span class="status-dot"></span><span id="onlineText">En ligne · Réponse instantanée</span></small></div>
+          <span class="secure-label">NOVATECH AI</span>
+        </div>
+        <div id="messages" class="messages" aria-live="polite" aria-label="Conversation">
+          <div class="message-row bot-row"><div class="mini-avatar">N</div><div class="message bot-message" id="firstMessage">Bonjour et bienvenue chez NovaTech ! 👋<br>Parlez-nous de votre idée. Nous serons ravis de vous aider à la transformer en solution concrète.</div></div>
+        </div>
+        <div class="suggestions" aria-label="Questions rapides">
+          <button class="suggestion" data-question="services" type="button">Nos services</button>
+          <button class="suggestion" data-question="contact" type="button">Parler à quelqu’un</button>
+          <button class="suggestion" data-question="hours" type="button">Nos horaires</button>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input type="text" id="userInput" placeholder="Écrivez votre message..." autocomplete="off" aria-label="Votre message" required>
+          <button type="submit" id="sendBtn" aria-label="Envoyer le message"><span>↑</span></button>
+        </form>
+        <div class="chat-footnote" id="chatFootnote">Besoin d'une personne ? <a href="https://wa.me/16838681080" target="_blank" rel="noopener noreferrer">Écrivez-nous sur WhatsApp ↗</a></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a class="footer-brand" href="#"><span class="footer-mark">N</span> NovaTech</a>
+      <span id="footerText">Turning Ideas Into Digital Solutions.</span>
+      <a class="footer-contact" href="https://wa.me/16838681080" target="_blank" rel="noopener noreferrer"><span>◉</span> WhatsApp</a>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
