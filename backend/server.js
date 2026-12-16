@@ -1,64 +1,44 @@
-
 const express = require("express");
 const path = require("path");
 const { createClient } = require("@supabase/supabase-js");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-
-app.use(express.json());
-app.use(express.static(path.join(__dirname, "..", "frontend")));
+const FRONTEND = path.join(__dirname, "..", "frontend");
+app.use(express.json({ limit: "1mb" }));
+app.use(express.static(FRONTEND, { etag: true, maxAge: "1h" }));
 
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_ANON_KEY;
-
-const supabase = supabaseUrl && supabaseKey
-  ? createClient(supabaseUrl, supabaseKey)
-  : null;
+const supabase = (supabaseUrl && supabaseKey) ? createClient(supabaseUrl, supabaseKey) : null;
 
 app.get("/api/health", (_req, res) => {
-  res.json({
-    status: "ok",
-    app: "NovaTech AI Customer Assistant",
-    supabase: supabase ? "configured" : "not_configured"
-  });
+  res.json({ status: "ok", app: "NovaTech AI Customer Assistant", supabase: supabase ? "configured" : "not_configured", version: "1.2.0" });
 });
 
 app.get("/api/business/:id", async (req, res) => {
-  if (!supabase) {
-    return res.status(503).json({ error: "Database not configured" });
-  }
-
-  const { id } = req.params;
-
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
-    return res.status(400).json({ error: "Invalid business ID" });
-  }
-
+  if (!supabase) return res.status(503).json({ error: "Supabase is not configured" });
   try {
     const { data: business, error: businessError } = await supabase
-      .from("businesses")
-      .select("id, business_name, welcome_message_fr, welcome_message_en, contact_email, hours")
-      .eq("id", id)
-      .maybeSingle();
-
+      .from("businesses").select("id,business_name,welcome_message_fr,welcome_message_en,hours")
+      .eq("id", req.params.id).maybeSingle();
     if (businessError) throw businessError;
     if (!business) return res.status(404).json({ error: "Business not found" });
-
     const { data: faqs, error: faqError } = await supabase
-      .from("faqs")
-      .select("id, question_fr, question_en, answer_fr, answer_en")
-      .eq("business_id", id);
-
+      .from("faqs").select("question_fr,question_en,answer_fr,answer_en")
+      .eq("business_id", req.params.id);
     if (faqError) throw faqError;
-
-    res.json({ business, faqs });
-  } catch (error) {
-    console.error("Supabase error:", error.message);
+    res.set("Cache-Control", "no-store");
+    res.json({ business, faqs: faqs || [] });
+  } catch (err) {
+    console.error("Business lookup failed:", err.message);
     res.status(500).json({ error: "Unable to load business information" });
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`NovaTech server listening on ${PORT}`);
+app.get("*", (req, res) => {
+  if (req.path.startsWith("/api/")) return res.status(404).json({ error: "API route not found" });
+  res.sendFile(path.join(FRONTEND, "index.html"));
 });
+
+app.listen(PORT, () => console.log(`NovaTech v1.2.0 listening on ${PORT}`));

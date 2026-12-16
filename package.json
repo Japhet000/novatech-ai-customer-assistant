@@ -1,15 +1,13 @@
-
 {
   "name": "novatech-ai-customer-assistant",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
-  "description": "Bilingual customer assistant prototype by NovaTech",
+  "description": "Bilingual customer FAQ assistant prototype for NovaTech",
   "main": "backend/server.js",
-  "scripts": {
-    "start": "node backend/server.js"
-  },
+  "scripts": { "start": "node backend/server.js" },
+  "engines": { "node": ">=18" },
   "dependencies": {
-    "@supabase/supabase-js": "^2.57.0",
+    "@supabase/supabase-js": "^2.49.1",
     "express": "^4.21.2"
   }
 }

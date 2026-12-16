@@ -1,189 +1,90 @@
-
-const BUSINESS_ID = "8c35e5ab-83dd-4a05-8682-9b44b1ae2c81";
-
-const translations = {
-  fr: {
-    title: "Bonjour ! 👋",
-    welcome: "Bienvenue ! Comment puis-je vous aider aujourd'hui ?",
-    first: "Bonjour ! Je suis l'assistant virtuel de NovaTech. Posez-moi votre question.",
-    placeholder: "Écrivez votre message...",
-    services: "Nos services",
-    contact: "Contact",
-    hours: "Horaires",
-    serviceAnswer: "Nous proposons des solutions numériques : création de sites web, automatisation et assistants clients.",
-    contactAnswer: "Vous pouvez contacter notre équipe par e-mail.",
-    hoursAnswer: "Lundi - Vendredi : 08h00 - 17h00.",
-    fallback: "Merci pour votre message ! Pour vous répondre précisément, pourriez-vous donner un peu plus de détails ?"
-  },
-  en: {
-    title: "Hello! 👋",
-    welcome: "Welcome! How can I help you today?",
-    first: "Hello! I'm NovaTech's virtual assistant. Ask me a question.",
-    placeholder: "Type your message...",
-    services: "Our services",
-    contact: "Contact",
-    hours: "Business hours",
-    serviceAnswer: "We offer digital solutions: website creation, automation and customer assistants.",
-    contactAnswer: "You can contact our team by email.",
-    hoursAnswer: "Monday - Friday: 08:00 - 17:00.",
-    fallback: "Thank you for your message! Could you provide a little more detail so I can help?"
-  }
-};
-
-let lang = "fr";
-let businessData = null;
-let faqs = [];
-
-const $ = id => document.getElementById(id);
-
-function addMessage(text, type) {
-  const el = document.createElement("div");
-  el.className = `message ${type}-message`;
-  el.textContent = text;
-  $("messages").appendChild(el);
-  $("messages").scrollTop = $("messages").scrollHeight;
-}
-
-async function loadBusiness() {
-  try {
-    const response = await fetch(`/api/business/${BUSINESS_ID}`);
-
-    if (!response.ok) {
-      throw new Error(`API error: ${response.status}`);
+(() => {
+  "use strict";
+  const WHATSAPP_NUMBER = "16838681080";
+  const WHATSAPP_DISPLAY = "+1 683-868-1080";
+  const dict = {
+    fr: {
+      navServices:"Services",navAssistant:"Assistant",navContact:"Contact",talkUs:"Parlons ensemble",
+      eyebrow:"DES SOLUTIONS QUI FONT AVANCER VOTRE ENTREPRISE",
+      heroTitle:'Vos clients méritent une réponse. <em>À tout moment.</em>',
+      heroText:"Offrez à vos visiteurs un accueil chaleureux, des réponses rapides et un moyen simple de vous joindre. NovaTech vous aide à transformer chaque question en opportunité.",
+      tryAssistant:"Essayer l’assistant",contactWhatsApp:"Nous contacter sur WhatsApp",trustLine:"Simple à utiliser · Accueil bilingue · Contact direct",
+      instantHelp:"Une aide accessible",instantHelpSub:"Quand vos clients en ont besoin",humanContact:"Un contact humain",humanContactSub:"WhatsApp, en un clic",
+      feature1Title:"Un accueil soigné",feature1Text:"Faites bonne impression dès le premier message.",feature2Title:"Des réponses utiles",feature2Text:"Présentez vos services et les informations essentielles.",feature3Title:"Un contact direct",feature3Text:"Permettez à vos clients de vous joindre facilement.",
+      assistantEyebrow:"DÉCOUVREZ L’EXPÉRIENCE",assistantTitle:"Un assistant qui accueille vos visiteurs.",assistantText:"Posez une question ci-dessous et découvrez comment NovaTech guide vos clients.",online:"En ligne pour vous aider",
+      welcome:"Bonjour et bienvenue chez NovaTech ! 👋 Comment pouvons-nous vous aider aujourd’hui ?",quickServices:"Vos services",quickLanguages:"Langues disponibles",quickContact:"Vous contacter",placeholder:"Écrivez votre message...",
+      chatFoot:"Une question particulière ?",chatFootLink:"Écrivez-nous sur WhatsApp",
+      contactEyebrow:"FAISONS GRANDIR VOS IDÉES",contactTitle:"Parlons de ce que nous pouvons créer ensemble.",contactText:"Un projet, une question ou une idée ? Nous serons heureux d’échanger avec vous.",contactCta:"Discuter sur WhatsApp",rights:"Tous droits réservés.",
+      servicesAnswer:"NovaTech propose des solutions numériques pour aider les entreprises à mieux servir leurs clients, notamment des assistants de questions fréquentes et des expériences web simples.",
+      languagesAnswer:"L’expérience NovaTech est disponible en français et en anglais. Choisissez EN ou FR en haut de la page.",
+      contactAnswer:`Vous pouvez nous joindre directement sur WhatsApp au ${WHATSAPP_DISPLAY}.\nCliquez sur le bouton WhatsApp de cette page pour nous écrire.`,
+      hoursAnswer:"Nos horaires habituels sont du lundi au vendredi, de 08h00 à 17h00.",
+      fallback:"Merci pour votre message ! Pour obtenir une réponse personnalisée, écrivez-nous directement sur WhatsApp."
+    },
+    en: {
+      navServices:"Services",navAssistant:"Assistant",navContact:"Contact",talkUs:"Let's talk",
+      eyebrow:"DIGITAL SOLUTIONS THAT MOVE YOUR BUSINESS FORWARD",
+      heroTitle:'Your customers deserve an answer. <em>Anytime.</em>',
+      heroText:"Give your visitors a warm welcome, helpful answers and an easy way to reach you. NovaTech helps turn every question into an opportunity.",
+      tryAssistant:"Try the assistant",contactWhatsApp:"Contact us on WhatsApp",trustLine:"Easy to use · Bilingual welcome · Direct contact",
+      instantHelp:"Help within reach",instantHelpSub:"Whenever your customers need it",humanContact:"A real human connection",humanContactSub:"WhatsApp, one click away",
+      feature1Title:"A warm welcome",feature1Text:"Make a great first impression with every message.",feature2Title:"Helpful answers",feature2Text:"Present your services and the information that matters.",feature3Title:"Direct contact",feature3Text:"Make it easy for customers to reach your team.",
+      assistantEyebrow:"SEE HOW IT WORKS",assistantTitle:"An assistant that welcomes your visitors.",assistantText:"Ask a question below and see how NovaTech guides your customers.",online:"Online and ready to help",
+      welcome:"Hello and welcome to NovaTech! 👋 How can we help you today?",quickServices:"Your services",quickLanguages:"Available languages",quickContact:"Contact you",placeholder:"Type your message...",
+      chatFoot:"Have a specific question?",chatFootLink:"Message us on WhatsApp",
+      contactEyebrow:"LET'S GROW YOUR IDEAS",contactTitle:"Let's talk about what we can create together.",contactText:"Have a project, a question or an idea? We'd be happy to hear from you.",contactCta:"Chat on WhatsApp",rights:"All rights reserved.",
+      servicesAnswer:"NovaTech provides digital solutions that help businesses serve customers better, including FAQ assistants and simple web experiences.",
+      languagesAnswer:"The NovaTech experience is available in French and English. Choose EN or FR at the top of the page.",
+      contactAnswer:`You can reach us directly on WhatsApp at ${WHATSAPP_DISPLAY}.\nTap any WhatsApp button on this page to message us.`,
+      hoursAnswer:"Our usual hours are Monday to Friday, 8:00 AM to 5:00 PM.",
+      fallback:"Thanks for your message! For a personal response, contact us directly on WhatsApp."
     }
-
-    const data = await response.json();
-
-    businessData = data.business;
-    faqs = Array.isArray(data.faqs) ? data.faqs : [];
-
-    updateWelcome();
-    console.log("NovaTech business data loaded successfully.");
-  } catch (error) {
-    console.error("Unable to load Supabase data:", error.message);
-    console.log("Using local demonstration answers.");
+  };
+  let lang = "fr";
+  const $ = (id) => document.getElementById(id);
+  function applyLanguage(next) {
+    lang = next;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.dataset.i18n;
+      if (dict[lang][key] !== undefined) el.textContent = dict[lang][key];
+    });
+    const title = $("heroTitle");
+    if (title) title.innerHTML = dict[lang].heroTitle;
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => el.placeholder = dict[lang][el.dataset.i18nPlaceholder] || "");
+    $("langToggle").textContent = lang === "fr" ? "EN" : "FR";
+    $("chatLang").textContent = lang.toUpperCase();
+    $("welcomeBubble").textContent = dict[lang].welcome;
   }
-}
-
-function updateWelcome() {
-  if (!businessData) return;
-
-  const welcome = lang === "fr"
-    ? businessData.welcome_message_fr
-    : businessData.welcome_message_en;
-
-  if (welcome) {
-    $("welcomeText").textContent = welcome;
-  }
-}
-
-function normalize(text) {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[?!.,]/g, "")
-    .trim();
-}
-
-function answerFor(text) {
-  const t = normalize(text);
-  const tr = translations[lang];
-
-  // Search the business FAQ from Supabase first.
-  for (const faq of faqs) {
-    const question = lang === "fr"
-      ? faq.question_fr
-      : faq.question_en;
-
-    const answer = lang === "fr"
-      ? faq.answer_fr
-      : faq.answer_en;
-
-    if (question && answer) {
-      const q = normalize(question);
-
-      if (t === q || t.includes(q) || q.includes(t)) {
-        return answer;
-      }
-
-      const words = q.split(/\s+/).filter(word => word.length > 3);
-      const matches = words.filter(word => t.includes(word));
-
-      if (matches.length >= 2) {
-        return answer;
-      }
+  function addMessage(text, who) {
+    const row = document.createElement("div");
+    row.className = "message " + (who === "user" ? "user-message" : "bot-message");
+    if (who !== "user") {
+      const avatar = document.createElement("span"); avatar.className = "message-avatar"; avatar.textContent = "N"; row.appendChild(avatar);
     }
+    const bubble = document.createElement("div"); bubble.className = "bubble"; bubble.textContent = text; row.appendChild(bubble);
+    $("chatMessages").appendChild(row); $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
   }
-
-  // Local fallback answers if no FAQ matches.
-  if (t.includes("service") || t.includes("produit") || t.includes("offer")) {
-    return tr.serviceAnswer;
+  function answerFor(message) {
+    const q = message.toLocaleLowerCase();
+    // Contact questions are deliberately handled first; no email fallback exists.
+    if (/whatsapp|contact|joindre|contacter|reach|email|e-mail|mail/.test(q)) return dict[lang].contactAnswer;
+    if (/service|offrez|propose|do you do|what do you|help with/.test(q)) return dict[lang].servicesAnswer;
+    if (/langue|language|english|français|french/.test(q)) return dict[lang].languagesAnswer;
+    if (/horaire|heure|ouvert|opening|hours|open/.test(q)) return dict[lang].hoursAnswer;
+    return dict[lang].fallback;
   }
-
-  if (t.includes("contact") || t.includes("email") || t.includes("telephone") || t.includes("phone")) {
-    if (businessData && businessData.contact_email) {
-      return lang === "fr"
-        ? `Vous pouvez nous écrire à : ${businessData.contact_email}`
-        : `You can email us at: ${businessData.contact_email}`;
-    }
-    return tr.contactAnswer;
+  function send(text) {
+    const clean = text.trim(); if (!clean) return;
+    addMessage(clean, "user"); addMessage(answerFor(clean), "bot");
   }
-
-  if (t.includes("heure") || t.includes("horaire") || t.includes("open") || t.includes("hour")) {
-    if (businessData && businessData.hours) {
-      return businessData.hours;
-    }
-    return tr.hoursAnswer;
-  }
-
-  if (t.includes("bonjour") || t.includes("hello") || t.includes("hi")) {
-    return lang === "fr"
-      ? "Bonjour ! Ravi de vous accueillir. Que souhaitez-vous savoir ?"
-      : "Hello! Glad to have you here. What would you like to know?";
-  }
-
-  return tr.fallback;
-}
-
-function send(text) {
-  const value = text.trim();
-  if (!value) return;
-
-  addMessage(value, "user");
-  addMessage(answerFor(value), "bot");
-}
-
-$("chatForm").addEventListener("submit", e => {
-  e.preventDefault();
-  send($("userInput").value);
-  $("userInput").value = "";
-  $("userInput").focus();
-});
-
-document.querySelectorAll(".suggestion").forEach(btn => {
-  btn.addEventListener("click", () => {
+  $("langToggle").addEventListener("click", () => applyLanguage(lang === "fr" ? "en" : "fr"));
+  $("chatForm").addEventListener("submit", e => { e.preventDefault(); send($("chatInput").value); $("chatInput").value = ""; });
+  document.querySelectorAll("[data-question]").forEach(btn => btn.addEventListener("click", () => {
     const key = btn.dataset.question;
-    send(translations[lang][key]);
-  });
-});
-
-$("languageBtn").addEventListener("click", () => {
-  lang = lang === "fr" ? "en" : "fr";
-
-  const tr = translations[lang];
-
-  $("languageBtn").textContent = lang === "fr" ? "EN" : "FR";
-  $("welcomeTitle").textContent = tr.title;
-  $("welcomeText").textContent = tr.welcome;
-  $("firstMessage").textContent = tr.first;
-  $("userInput").placeholder = tr.placeholder;
-
-  document.querySelectorAll(".suggestion").forEach(btn => {
-    btn.textContent = tr[btn.dataset.question];
-  });
-
-  updateWelcome();
-});
-
-loadBusiness();
+    const prompts = {fr:{services:"Quels sont vos services ?",languages:"Quelles langues sont disponibles ?",contact:"Comment vous contacter ?"},en:{services:"What services do you offer?",languages:"Which languages are available?",contact:"How can I contact you?"}};
+    send(prompts[lang][key]);
+  }));
+  $("year").textContent = new Date().getFullYear();
+  applyLanguage("fr");
+})();

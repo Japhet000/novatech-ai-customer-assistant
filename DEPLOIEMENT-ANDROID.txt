@@ -1,0 +1,15 @@
+GUIDE RAPIDE ANDROID
+
+1) Décompressez NovaTech_WhatsApp_Redesign_v1.2.zip dans Téléchargements.
+2) Ouvrez GitHub > Japhet000/novatech-ai-customer-assistant.
+3) IMPORTANT : travaillez à la racine du dépôt, pas dans le sous-dossier homonyme.
+4) Remplacez les 3 fichiers dans frontend/ : index.html, style.css, script.js.
+5) Remplacez backend/server.js dans backend/.
+6) Remplacez package.json à la racine.
+7) Ajoutez README-FR.md et supabase-contact-whatsapp.sql à la racine (facultatif pour le SQL).
+8) Faites Commit changes.
+9) Dans Render, attendez le déploiement du dernier commit. Si nécessaire : Manual Deploy > Deploy latest commit.
+10) Testez /api/health : la réponse doit indiquer "version":"1.2.0".
+11) Rechargez le site. Testez le bouton EN et la question « Comment vous contacter ? ».
+
+Le contact WhatsApp attendu est +1 683-868-1080.

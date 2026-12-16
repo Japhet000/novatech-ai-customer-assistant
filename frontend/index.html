@@ -1,33 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NovaTech AI Customer Assistant">
-  <title>NovaTech AI Customer Assistant</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="NovaTech aide les petites entreprises à mieux accueillir, informer et accompagner leurs clients.">
+  <title>NovaTech — Votre entreprise, toujours à l’écoute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=1.2.0">
 </head>
 <body>
-  <div class="app">
-    <header class="header">
-      <div class="brand"><div class="logo">N</div><div><h1>NovaTech</h1><p>AI Customer Assistant</p></div></div>
-      <button id="languageBtn" class="language-btn" type="button">EN</button>
-    </header>
-    <main class="chat-container">
-      <div class="welcome"><div class="bot-avatar">N</div><h2 id="welcomeTitle">Bonjour ! 👋</h2><p id="welcomeText">Bienvenue ! Comment puis-je vous aider aujourd'hui ?</p></div>
-      <div id="messages" class="messages"><div class="message bot-message" id="firstMessage">Bonjour ! Je suis l'assistant virtuel de NovaTech. Posez-moi votre question.</div></div>
-      <div class="suggestions">
-        <button class="suggestion" data-question="services">Nos services</button>
-        <button class="suggestion" data-question="contact">Contact</button>
-        <button class="suggestion" data-question="hours">Horaires</button>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="NovaTech accueil">
+      <span class="brand-mark"><span>N</span><i></i></span>
+      <span class="brand-name">NOVA<span>TECH</span><small>TURNING IDEAS INTO DIGITAL SOLUTIONS</small></span>
+    </a>
+    <nav class="nav-links"><a href="#services" data-i18n="navServices">Services</a><a href="#assistant" data-i18n="navAssistant">Assistant</a><a href="#contact" data-i18n="navContact">Contact</a></nav>
+    <div class="top-actions">
+      <button class="lang-btn" id="langToggle" type="button" aria-label="Change language">EN</button>
+      <a class="btn btn-small btn-outline" href="https://wa.me/16838681080" target="_blank" rel="noopener" data-i18n="talkUs">Parlons ensemble</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span><span data-i18n="eyebrow">DES SOLUTIONS QUI FONT AVANCER VOTRE ENTREPRISE</span></div>
+        <h1 data-i18n="heroTitle">Vos clients méritent une réponse. <em>À tout moment.</em></h1>
+        <p class="hero-text" data-i18n="heroText">Offrez à vos visiteurs un accueil chaleureux, des réponses rapides et un moyen simple de vous joindre. NovaTech vous aide à transformer chaque question en opportunité.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#assistant"><span data-i18n="tryAssistant">Essayer l’assistant</span><b>↗</b></a>
+          <a class="btn btn-quiet" href="https://wa.me/16838681080" target="_blank" rel="noopener"><span class="wa-icon">◉</span><span data-i18n="contactWhatsApp">Nous contacter sur WhatsApp</span></a>
+        </div>
+        <div class="trust-line"><span class="trust-check">✓</span><span data-i18n="trustLine">Simple à utiliser · Accueil bilingue · Contact direct</span></div>
       </div>
-      <form id="chatForm" class="chat-form">
-        <input type="text" id="userInput" placeholder="Écrivez votre message..." autocomplete="off" required>
-        <button type="submit" id="sendBtn" aria-label="Envoyer">➤</button>
-      </form>
-    </main>
-    <footer>Powered by <strong>NovaTech</strong></footer>
-  </div>
-  <script src="script.js"></script>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="core"><div class="core-symbol">N<span>✦</span></div><div class="core-label">NOVA<span>TECH</span></div></div>
+        <div class="float-card card-top"><span class="mini-icon">✧</span><div><b data-i18n="instantHelp">Une aide accessible</b><small data-i18n="instantHelpSub">Quand vos clients en ont besoin</small></div></div>
+        <div class="float-card card-bottom"><span class="mini-icon mini-green">✓</span><div><b data-i18n="humanContact">Un contact humain</b><small data-i18n="humanContactSub">WhatsApp, en un clic</small></div></div>
+        <span class="spark spark-one">✦</span><span class="spark spark-two">·</span>
+      </div>
+    </section>
+
+    <section class="feature-strip" id="services">
+      <article class="feature"><div class="feature-icon">✦</div><h3 data-i18n="feature1Title">Un accueil soigné</h3><p data-i18n="feature1Text">Faites bonne impression dès le premier message.</p></article>
+      <article class="feature"><div class="feature-icon">⌘</div><h3 data-i18n="feature2Title">Des réponses utiles</h3><p data-i18n="feature2Text">Présentez vos services et les informations essentielles.</p></article>
+      <article class="feature"><div class="feature-icon">↗</div><h3 data-i18n="feature3Title">Un contact direct</h3><p data-i18n="feature3Text">Permettez à vos clients de vous joindre facilement.</p></article>
+    </section>
+
+    <section class="assistant-section" id="assistant">
+      <div class="section-heading"><div class="eyebrow" data-i18n="assistantEyebrow">DÉCOUVREZ L’EXPÉRIENCE</div><h2 data-i18n="assistantTitle">Un assistant qui accueille vos visiteurs.</h2><p data-i18n="assistantText">Posez une question ci-dessous et découvrez comment NovaTech guide vos clients.</p></div>
+      <div class="chat-shell">
+        <div class="chat-head"><div class="bot-avatar">N</div><div class="chat-head-copy"><b>NovaTech Assistant</b><small><span class="live-dot"></span><span data-i18n="online">En ligne pour vous aider</span></small></div><span class="chat-lang" id="chatLang">FR</span></div>
+        <div class="chat-messages" id="chatMessages" aria-live="polite">
+          <div class="message bot-message"><span class="message-avatar">N</span><div class="bubble" id="welcomeBubble">Bonjour et bienvenue chez NovaTech ! 👋 Comment pouvons-nous vous aider aujourd’hui ?</div></div>
+        </div>
+        <div class="quick-questions" id="quickQuestions">
+          <button type="button" data-question="services" data-i18n="quickServices">Vos services</button>
+          <button type="button" data-question="languages" data-i18n="quickLanguages">Langues disponibles</button>
+          <button type="button" data-question="contact" data-i18n="quickContact">Vous contacter</button>
+        </div>
+        <form class="chat-input-row" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Écrivez votre message..." data-i18n-placeholder="placeholder" aria-label="Message"><button class="send-btn" type="submit" aria-label="Envoyer">➤</button></form>
+        <div class="chat-foot"><span data-i18n="chatFoot">Une question particulière ?</span> <a href="https://wa.me/16838681080" target="_blank" rel="noopener" data-i18n="chatFootLink">Écrivez-nous sur WhatsApp</a></div>
+      </div>
+    </section>
+
+    <section class="contact-banner" id="contact"><div><div class="eyebrow" data-i18n="contactEyebrow">FAISONS GRANDIR VOS IDÉES</div><h2 data-i18n="contactTitle">Parlons de ce que nous pouvons créer ensemble.</h2><p data-i18n="contactText">Un projet, une question ou une idée ? Nous serons heureux d’échanger avec vous.</p></div><a class="btn btn-primary" href="https://wa.me/16838681080" target="_blank" rel="noopener"><span class="wa-icon">◉</span><span data-i18n="contactCta">Discuter sur WhatsApp</span><b>↗</b></a></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark"><span>N</span><i></i></span><span class="brand-name">NOVA<span>TECH</span><small>TURNING IDEAS INTO DIGITAL SOLUTIONS</small></span></a><p>© <span id="year"></span> NovaTech. <span data-i18n="rights">Tous droits réservés.</span></p><a class="footer-wa" href="https://wa.me/16838681080" target="_blank" rel="noopener">WhatsApp +1 683-868-1080</a></footer>
+  <script src="/script.js?v=1.2.0" defer></script>
 </body>
 </html>
